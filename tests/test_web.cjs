@@ -37,7 +37,7 @@ for(const name of ['brain','vascular']){
   }
 }
 console.log('Web checks passed: geometry, model-progress mapping, sample metadata, CT assets, four panels and DOM bindings.');
-for(const file of fs.readdirSync(path.join(root,'assets')).filter(f=>/^reference-\d+\.js$/.test(f)).sort())vm.runInContext(fs.readFileSync(path.join(root,'assets',file),'utf8'),sandbox);
+for(const file of fs.readdirSync(path.join(root,'assets')).filter(f=>/^reference-(?:\d+|data)\.js$/.test(f)).sort())vm.runInContext(fs.readFileSync(path.join(root,'assets',file),'utf8'),sandbox);
 const reference=JSON.parse(require('node:zlib').gunzipSync(Buffer.from(sandbox.window.REFERENCE_CHUNKS.join(''),'base64')).toString());
 assert.equal(Buffer.from(reference.codes,'base64').length,m.count*m.width*m.height);assert.equal(reference.planes.length,m.count);assert.equal(reference.counts.length,m.count);
 for(const plane of reference.planes){assert.equal(plane.corners.length,4);assert.equal(plane.equation.length,4);const [a,b,c,d]=plane.equation;assert.ok(Math.abs(Math.hypot(a,b,c)-1)<1e-4);for(const p of plane.corners)assert.ok(Math.abs(a*p[0]+b*p[1]+c*p[2]+d)<.005);}
