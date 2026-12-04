@@ -28,7 +28,7 @@ $('regionSelect').value=state.region;$('vesselSelect').value=state.vessel;$('sli
 function sheet(i){
   const num=Math.floor(i/16);
   if(!imageCache.has(num)){
-    const im=new Image();const entry={image:im,loaded:false,error:false};imageCache.set(num,entry);
+    const im=new Image();im.fetchPriority='high';const entry={image:im,loaded:false,error:false};imageCache.set(num,entry);
     im.onload=()=>{entry.loaded=true;if(Math.floor(state.index/16)===num)drawCT();};
     im.onerror=()=>{entry.error=true;if(Math.floor(state.index/16)===num)drawCT();};
     im.src=`assets/ct-${String(num).padStart(2,'0')}.jpg`;
