@@ -1,0 +1,7 @@
+streamlit>=1.40,<2
+numpy>=1.26,<3
+plotly>=5.24,<7
+pydicom>=3.0,<4
+pylibjpeg>=2,<3
+pylibjpeg-libjpeg>=2,<3
+pylibjpeg-openjpeg>=2,<3
