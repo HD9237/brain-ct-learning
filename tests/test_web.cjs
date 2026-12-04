@@ -26,8 +26,8 @@ for(let i=0;i<Math.ceil(m.count/16);i++)assert.ok(fs.statSync(path.join(root,`as
 assert.equal((html.match(/<section class="panel /g)||[]).length,4);
 for(const [,src] of html.matchAll(/<script[^>]+src="([^"]+)"/g))assert.ok(fs.existsSync(path.join(root,src)),`Missing script ${src}`);
 for(const name of ['brain','vascular']){
-  for(const file of fs.readdirSync(path.join(root,'assets')).filter(f=>f.startsWith(name+'-')&&f.endsWith('.js')).sort())vm.runInContext(fs.readFileSync(path.join(root,'assets',file),'utf8'),sandbox);
-  const data=JSON.parse(require('node:zlib').gunzipSync(Buffer.from(sandbox.window.MESH_CHUNKS[name].join(''),'base64')).toString());
+  const packed=JSON.parse(fs.readFileSync(path.join(root,'assets',name+'-mesh.json'),'utf8'));
+  const data=JSON.parse(require('node:zlib').gunzipSync(Buffer.from(packed.join(''),'base64')).toString());
   for(const p of data.parts){
     assert.ok(p.vertices>(p.group?500:10000));assert.ok(p.triangles>(p.group?1000:20000));
     const pos=Buffer.from(p.positions,'base64'),indices=Buffer.from(p.indices,'base64');
@@ -37,8 +37,18 @@ for(const name of ['brain','vascular']){
   }
 }
 console.log('Web checks passed: geometry, model-progress mapping, sample metadata, CT assets, four panels and DOM bindings.');
-for(const file of fs.readdirSync(path.join(root,'assets')).filter(f=>/^reference-(?:\d+|data)\.js$/.test(f)).sort())vm.runInContext(fs.readFileSync(path.join(root,'assets',file),'utf8'),sandbox);
-const reference=JSON.parse(require('node:zlib').gunzipSync(Buffer.from(sandbox.window.REFERENCE_CHUNKS.join(''),'base64')).toString());
+const referencePacked=JSON.parse(fs.readFileSync(path.join(root,'assets/reference-data.json'),'utf8'));
+const reference=JSON.parse(require('node:zlib').gunzipSync(Buffer.from(referencePacked.join(''),'base64')).toString());
 assert.equal(Buffer.from(reference.codes,'base64').length,m.count*m.width*m.height);assert.equal(reference.planes.length,m.count);assert.equal(reference.counts.length,m.count);
 for(const plane of reference.planes){assert.equal(plane.corners.length,4);assert.equal(plane.equation.length,4);const [a,b,c,d]=plane.equation;assert.ok(Math.abs(Math.hypot(a,b,c)-1)<1e-4);for(const p of plane.corners)assert.ok(Math.abs(a*p[0]+b*p[1]+c*p[2]+d)<.005);}
 console.log('Real brain/internal meshes and CT reference planes validated.');
+// Exercise the browser reference loader without relying on a script-created global.
+(async()=>{
+ const code=fs.readFileSync(path.join(root,'ct-reference.js'),'utf8');
+ for(const offline of [false,true]){
+  const ctx={window:{},document:{getElementById:()=>offline?{textContent:JSON.stringify(referencePacked)}:null},fetch:async url=>{assert.equal(url,'assets/reference-data.json');return {ok:true,json:async()=>referencePacked};},Uint8Array,atob,Blob,Response,DecompressionStream,JSON,Error};
+  vm.createContext(ctx);vm.runInContext(code,ctx);const loaded=await ctx.window.CT_REFERENCE_READY;
+  assert.equal(loaded.codes.length,m.width*m.height*m.count);assert.equal(loaded.planes.length,m.count);
+ }
+ console.log('Online JSON and offline embedded reference loaders passed.');
+})().catch(error=>{console.error(error);process.exitCode=1;});

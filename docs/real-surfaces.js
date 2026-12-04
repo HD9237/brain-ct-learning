@@ -7,8 +7,10 @@ void main(){vWorld=aPosition;vec3 p=aPosition+uShift; p.z-=uCenter;float a=p.x*c
 void main(){if(uIsolate>.5 && abs(vLabel-uSelected)>.4)discard;vec3 n=normalize(vNormal);float light=.35+.65*abs(dot(n,normalize(vec3(-.4,-.7,.8))));vec3 base=vec3(.70,.72,.77);if(uVessel>.5){base=vec3(.84,.88,.94);}else{if(vLabel>.5&&vLabel<1.5)base=vec3(.62,.70,.82);if(vLabel>1.5&&vLabel<2.5)base=vec3(.58,.70,.67);if(vLabel>2.5&&vLabel<3.5)base=vec3(.69,.60,.76);if(vLabel>3.5&&vLabel<4.5)base=vec3(.64,.68,.76);if(vLabel>4.5&&vLabel<5.5)base=vec3(.65,.72,.76);if(vLabel>5.5&&vLabel<6.5)base=vec3(.65,.48,.67);if(vLabel>6.5&&vLabel<7.5)base=vec3(.59,.78,.64);if(vLabel>7.5&&vLabel<8.5)base=vec3(.89,.65,.57);if(vLabel>8.5&&vLabel<9.5)base=vec3(.75,.62,.85);if(vLabel>9.5&&vLabel<10.5)base=vec3(.80,.57,.62);if(vLabel>10.5&&vLabel<13.5)base=vec3(.36,.76,.88);if(uSelected>.5&&abs(vLabel-uSelected)<.4)base=vec3(1.,.70,.37);light*=.80+.20*clamp(.5-vSulc*.25,0.,1.);}if(uVessel<.5 && abs(dot(vec4(vWorld,1.),uPlane))<.8)base=vec3(.22,1.,.87);gl_FragColor=vec4(base*light,uAlpha);}`;
   function decode(base64,Type,factor=1){const b=Uint8Array.from(atob(base64),c=>c.charCodeAt(0));const raw=new Type(b.buffer);return factor===1?raw:Float32Array.from(raw,x=>x/factor);}
   async function load(name){
-    if(!window.MESH_CHUNKS?.[name])await new Promise((resolve,reject)=>{const script=document.createElement('script');script.src='assets/'+name+'-mesh.js';script.async=true;script.onload=resolve;script.onerror=()=>reject(new Error('模型资源下载失败，请检查网络后刷新。'));document.head.append(script);});
-    const b=Uint8Array.from(atob(window.MESH_CHUNKS[name].join('')),c=>c.charCodeAt(0));
+    const inline=document.getElementById(name+'-mesh-data');
+    let chunks;if(inline)chunks=JSON.parse(inline.textContent);else{const response=await fetch('assets/'+name+'-mesh.json');if(!response.ok)throw Error('模型下载失败：HTTP '+response.status);chunks=await response.json();}
+    if(!Array.isArray(chunks)||!chunks.length)throw Error('模型数据格式不完整');
+    const b=Uint8Array.from(atob(chunks.join('')),c=>c.charCodeAt(0));
     const stream=new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'));
     const data=JSON.parse(await new Response(stream).text());
     return data.parts.map(p=>({positions:decode(p.positions,Int16Array,100),normals:decode(p.normals,Int8Array,127),indices:decode(p.indices,Uint16Array),labels:Float32Array.from(decode(p.labels,Uint8Array)),sulc:decode(p.sulc,Int8Array,40),name:p.name||'',group:p.group||0,hemi:p.hemi||'',center:p.center||[0,0,0]}));
