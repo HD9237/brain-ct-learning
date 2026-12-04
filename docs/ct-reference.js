@@ -1,0 +1,1 @@
+window.CT_REFERENCE_READY=(async()=>{const b=Uint8Array.from(atob(window.REFERENCE_CHUNKS.join('')),c=>c.charCodeAt(0));const stream=new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'));const obj=JSON.parse(await new Response(stream).text());obj.codes=Uint8Array.from(atob(obj.codes),c=>c.charCodeAt(0));window.CT_REFERENCE=obj;return obj;})();

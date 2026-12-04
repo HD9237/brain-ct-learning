@@ -1,0 +1,96 @@
+CT image preview assets: CT_Philips.nii.gz, from niivue/niivue-demo-images, courtesy of Philips Medical.
+Source: https://github.com/niivue/niivue-demo-images
+Preview processing: canonical RAS reorientation; radiological axial display; every second layer; window 40/80; JPEG quality 88.
+Original volume 185 x 232 x 256. Preview 128 slices, 185 x 232 pixels.
+No diagnosis of normality or confirmation of acquisition phase is supplied here.
+The source repository lists CT_Philips provenance in its README. Retained repository license follows.
+
+BSD 2-Clause License
+
+Copyright (c) 2022, Chris Rorden
+All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are met:
+
+1. Redistributions of source code must retain the above copyright notice, this
+   list of conditions and the following disclaimer.
+
+2. Redistributions in binary form must reproduce the above copyright notice,
+   this list of conditions and the following disclaimer in the documentation
+   and/or other materials provided with the distribution.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE
+FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR
+SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
+CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+
+REAL CORTICAL SURFACES
+fsaverage5 left/right pial surfaces and sulcal depth, bundled with Nilearn 0.10.3.
+Source: https://github.com/nilearn/nilearn/tree/0.10.3/nilearn/datasets/data/fsaverage5
+Original FreeSurfer data: https://surfer.nmr.mgh.harvard.edu/fswiki/FreeSurferSoftwareLicense
+Destrieux et al. 2010 annotation maps in fsaverage5 space, distributed via Nilearn's fetch_atlas_surf_destrieux:
+https://www.nitrc.org/frs/download.php/9343/lh.aparc.a2009s.annot
+https://www.nitrc.org/frs/download.php/9342/rh.aparc.a2009s.annot
+Modifications: converted surface RAS to LPS; position quantization 0.01 mm; normals quantized; named parcels grouped for teaching into frontal/parietal/temporal/occipital/insular categories. Boundary sulci and limbic parcels are not all assigned to these groups. Not a clinical segmentation.
+Nilearn BSD notice is reproduced below.
+
+REAL VASCULAR ISOSURFACE -- NONCOMMERCIAL DATA
+Chris Rorden, McCausland Center for Brain Imaging; chris_MRA.nii.gz.
+Source and attribution: https://github.com/niivue/niivue-demo-images
+License: Creative Commons Attribution-NonCommercial 4.0 International
+https://creativecommons.org/licenses/by-nc/4.0/
+Modifications: threshold intensity >=45, retain connected components >=20 voxels; Gaussian sigma 0.5; isosurface 0.4; coordinates transformed to LPS; quantized and compressed. This is an automatically extracted educational surface, not a professionally validated vessel segmentation. Small vessels may be absent; neither normality nor vessel diagnosis is inferred.
+Retain attribution, indicate modifications, link the license, and use this derivative noncommercially. Do not imply endorsement. No additional restrictions are imposed on the source data.
+
+License for nilearn
+===================
+
+New BSD License
+
+Copyright (c) 2007 - 2023 The nilearn developers.
+All rights reserved.
+
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are met:
+
+  a. Redistributions of source code must retain the above copyright notice,
+     this list of conditions and the following disclaimer.
+  b. Redistributions in binary form must reproduce the above copyright
+     notice, this list of conditions and the following disclaimer in the
+     documentation and/or other materials provided with the distribution.
+  c. Neither the name of the nilearn developers nor the names of
+     its contributors may be used to endorse or promote products
+     derived from this software without specific prior written
+     permission.
+
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
+ARE DISCLAIMED. IN NO EVENT SHALL THE REGENTS OR CONTRIBUTORS BE LIABLE FOR
+ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR
+SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
+CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT
+LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY
+OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH
+DAMAGE.
+
+
+CEREBRA INTERNAL STRUCTURES AND CT REFERENCE LABELS
+CerebrA, Manera AL, Dadar M, Fonov V, Collins DL (2020), Scientific Data 7:237.
+https://doi.org/10.1038/s41597-020-0557-9
+Dataset: CC0 1.0 Universal. Source: https://gin.g-node.org/anamanera/CerebrA
+Mirror: https://github.com/templateflow/tpl-MNI152NLin2009cSym
+Template MNI-ICBM152 2009c symmetric license is retained in MNI_LICENSE.txt.
+Modifications: grouped original labels using published Table 1; extracted surfaces via Gaussian smoothing sigma 0.55 and isosurface 0.45; encoded for WebGL. CT reference labels use an experimental rigid + affine Mattes mutual-information registration (SimpleITK); nearest-neighbor resampling; no expert validation and no clinical accuracy claim. fsaverage5 cortical geometry and CerebrA internal structures are distinct standard spaces; combined display is for teaching. CT and MRA are independent subjects. No reference map should be treated as a patient segmentation or vessel identification.
+Full original FreeSurfer license is retained in FREESURFER_LICENSE.txt. Modified surface derivatives are identified in this notice and the website.

@@ -1,5 +1,11 @@
 # 脑 CT 空间学习器（本地原型）
 
+## 新增：无需上传的纯网页学习版
+
+当前推荐入口为 `docs/index.html`，包含四分区界面、128 个内置公开头颈 CT 展示层面、可旋转的脑区及血管示意、底部层面进度条、功能与供血说明。双击即可使用，无 Python 后端和外部网页依赖。前交通动脉、双侧后交通动脉均有引线标注。部署到 GitHub Pages 见 `WEB_DEPLOY.md`；以下保留的 Python 说明仅针对早期本机 DICOM 原型。
+
+CT 样本并非已确认的正常片，期相未核实；新增实验性 CT–CerebrA 仿射参考定位，未经专业验证；真实皮层来自另一标准表面，血管来自独立 MRA 样本，不表示可靠的个体解剖匹配。不能用于诊断。网页内已加入真实小脑、脑干及深部结构，可展开、透视、隔离并放大。详细边界见 `docs/README.md`。
+
 [![Geometry checks](https://github.com/HD9237/brain-ct-learning/actions/workflows/test.yml/badge.svg)](https://github.com/HD9237/brain-ct-learning/actions/workflows/test.yml)
 
 源代码仓库：https://github.com/HD9237/brain-ct-learning 。在线部署入口选择 `public_app.py`（仅合成演示）；本机使用 `app.py` 可读取自己的 DICOM。详细步骤见 `DEPLOY.md`。上传源码不等于已有在线运行网址。
